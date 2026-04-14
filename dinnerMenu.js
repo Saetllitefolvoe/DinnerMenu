@@ -116,17 +116,15 @@ function elegirPlato(menu, tipo) {
         mensaje += plato.nombre + " - " + plato.precio + "€\n";
     }
 
-    alert(mensaje);
-
     let valido = false;
     let eleccion;
 
     while (!valido) {
-        eleccion = prompt("Elige un " + tipo);
+        eleccion = prompt(mensaje + "\nElige un " + tipo + ":");
 
         if (eleccion === null) {
-        alert("Pedido cancelado");
-        return null;
+            alert("Pedido cancelado");
+            return null;
         }
 
         valido = menu.some(plato =>
@@ -137,6 +135,7 @@ function elegirPlato(menu, tipo) {
             alert("Oops, esa opción no está disponible...");
         }
     }
+
     alert(mensajeRandom());
 
     return menu.find(plato =>
